@@ -14,6 +14,7 @@ import { debounce } from "obsidian";
 export default class StatusBar {
   private statusBarEl: HTMLElement;
   private plugin: BetterWordCount;
+  private displayedText: string;
   public debounceStatusBarUpdate;
 
   constructor(statusBarEl: HTMLElement, plugin: BetterWordCount) {
@@ -38,6 +39,8 @@ export default class StatusBar {
   }
 
   displayText(text: string) {
+    if (text === this.displayedText) return;
+    this.displayedText = text;
     this.statusBarEl.setText(text);
   }
 

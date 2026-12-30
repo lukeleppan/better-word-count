@@ -55,7 +55,11 @@ export function getSentenceCount(text: string): number {
 }
 
 export function getPageCount(text: string, pageWords: number): number {
-  return parseFloat((getWordCount(text) / pageWords).toFixed(1));
+  return getPageCountFromWords(getWordCount(text), pageWords);
+}
+
+export function getPageCountFromWords(words: number, pageWords: number): number {
+  return parseFloat((words / pageWords).toFixed(1));
 }
 
 export function getTotalFileCount(vault: Vault): number {

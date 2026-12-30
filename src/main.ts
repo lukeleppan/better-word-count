@@ -1,4 +1,4 @@
-import { MarkdownView, Plugin, WorkspaceLeaf } from "obsidian";
+import { debounce, MarkdownView, Plugin, TFile, WorkspaceLeaf } from "obsidian";
 import BetterWordCountSettingsTab from "./settings/SettingsTab";
 import StatsManager from "./stats/StatsManager";
 import StatusBar from "./status/StatusBar";
@@ -63,6 +63,15 @@ export default class BetterWordCount extends Plugin {
       this.app.vault.on("delete", async () => {
         if (!this.settings.collectStats) return;
         await this.statsManager.recalcTotals();
+      })
+    );
+
+    // Leaving a note saves it in the background, usually after active-leaf-change has fired.
+    const recalcAfterSave = debounce(() => this.statsManager?.recalcTotals(), 50, false);
+    this.registerEvent(
+      this.app.vault.on("modify", (file) => {
+        if (!this.settings.collectStats) return;
+        if (file instanceof TFile && file.extension === "md") recalcAfterSave();
       })
     );
 
